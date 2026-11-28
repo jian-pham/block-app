@@ -14,8 +14,9 @@ it first; do not copy the scope list anywhere else.
    `git diff --cached`). Never commit files that look like secrets (`.env`,
    credentials, `.claude/settings.local.json`); warn the user instead.
 
-2. **Run the checks.** `npm test` and `npm run i18n:check`. If either fails,
-   stop and report the output. Do not commit broken code unless the user says so.
+2. **Run the checks.** `npm run check` (typecheck, tests, i18n keys). If it
+   fails, stop and report the output. Do not commit broken code unless the
+   user says so.
 
 3. **Split by concern.** One commit = one reason to change. Unrelated work
    (a feature and a refactor, code and repo docs) goes in separate commits.
