@@ -3,25 +3,32 @@
   "productName": "Block App",
   "version": "0.1.0",
   "description": "Block distracting Windows apps and websites to stay focused",
-  "main": "src/main/main.js",
+  "main": "out/main.cjs",
   "private": true,
   "license": "UNLICENSED",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
-    "start": "electron .",
-    "test": "node --test",
-    "i18n:check": "node scripts/i18n-check.js",
-    "dist": "electron-builder --win"
+    "build": "node scripts/build.ts",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "i18n:check": "node scripts/i18n-check.ts",
+    "check": "npm run typecheck && npm test && npm run i18n:check",
+    "dist": "npm run check && npm run build && electron-builder --win"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "electron": "^45.5.0",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
   },
   "build": {
     "appId": "local.blockapp",
     "productName": "Block App",
     "files": [
-      "src/**/*",
+      "out/**/*",
       "package.json"
     ],
     "directories": {
