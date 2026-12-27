@@ -1,0 +1,6 @@
+# npm ran these install scripts by default; pnpm runs only the ones listed here
+allowBuilds:
+  # native module that closes browser connections; picks its prebuilt binary
+  koffi: true
+  # dependency of electron-builder; copies the 7-Zip binary for this CPU
+  electron-winstaller: true

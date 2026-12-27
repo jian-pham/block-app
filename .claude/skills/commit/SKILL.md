@@ -14,7 +14,7 @@ it first; do not copy the scope list anywhere else.
    `git diff --cached`). Never commit files that look like secrets (`.env`,
    credentials, `.claude/settings.local.json`); warn the user instead.
 
-2. **Run the checks.** `npm test` and `npm run i18n:check`. If either fails,
+2. **Run the checks.** `pnpm test` and `pnpm run i18n:check`. If either fails,
    stop and report the output. Do not commit broken code unless the user says so.
 
 3. **Split by concern.** One commit = one reason to change. Unrelated work
@@ -39,7 +39,7 @@ it first; do not copy the scope list anywhere else.
      period. Whole first line at most 72 characters.
    - `body`: explain **why**, not what. Mention rejected alternatives,
      anything deliberately left broken or untested, and verification numbers
-     (for example "npm test: 18/18 pass"). Wrap at 72 characters.
+     (for example "pnpm test: 18/18 pass"). Wrap at 72 characters.
    - `footer`: `BREAKING CHANGE: ...` when a contract changes (or `!` after
      the scope).
    - **No `Co-Authored-By:` or any other attribution trailer.** This

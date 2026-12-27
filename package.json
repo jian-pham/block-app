@@ -5,6 +5,7 @@
   "description": "Block distracting Windows apps and websites to stay focused",
   "main": "src/main/main.js",
   "private": true,
+  "packageManager": "pnpm@12.15.0",
   "license": "UNLICENSED",
   "type": "commonjs",
   "scripts": {

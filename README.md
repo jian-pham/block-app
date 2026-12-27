@@ -25,11 +25,11 @@ a weekly schedule.
 ## Develop
 
 ```sh
-npm install
-npm test             # unit tests for the pure logic
-npm run i18n:check   # en.json and vi.json must have the same keys
-npm start            # run the app; use an administrator terminal to test website blocking
-npm run dist         # build the installer into dist/
+pnpm install
+pnpm test             # unit tests for the pure logic
+pnpm run i18n:check   # en.json and vi.json must have the same keys
+pnpm start            # run the app; use an administrator terminal to test website blocking
+pnpm run dist         # build the installer into dist/
 ```
 
 Config is stored in `%APPDATA%\Block App\config.json`.
